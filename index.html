@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>System Access</title>
+<style>
+    body {
+        background-color: black;
+        color: #00ff88;
+        font-family: "Courier New", monospace;
+        font-size: 18px;
+        padding: 20px;
+    }
+
+    #terminal {
+        white-space: pre-line;
+    }
+
+    .cursor {
+        display: inline-block;
+        width: 10px;
+        background-color: #00ff88;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0% { opacity: 0; }
+        50% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #00ff88;
+        border: none;
+        font-family: "Courier New", monospace;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #buttons {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div id="buttons">
+    <p>> ¿Aceptas ser mi 14 de febrero?</p>
+    <button onclick="accept()">SI</button>
+    <button id="noBtn" onmouseover="moveNo()">NO</button>
+</div>
+
+<script>
+const lines = [
+"> Iniciando sistema...",
+"> Accediendo a recuerdos compartidos...",
+"> Analizando sonrisas hermosas...",
+"> Detectando abrazos perfectos...",
+"> Calculando nivel de felicidad...",
+"> Resultado: 999999% ❤️",
+"> ERROR detectado...",
+"> No puedo imaginar un 14 de febrero sin ella.",
+"> Pregunta crítica cargada..."
+];
+
+let i = 0;
+let j = 0;
+let currentLine = "";
+let speed = 40;
+
+function typeEffect() {
+    if (i < lines.length) {
+        if (j < lines[i].length) {
+            currentLine += lines[i].charAt(j);
+            document.getElementById("terminal").innerHTML = currentLine + '<span class="cursor"></span>';
+            j++;
+            setTimeout(typeEffect, speed);
+        } else {
+            currentLine += "\n";
+            i++;
+            j = 0;
+            setTimeout(typeEffect, 600);
+        }
+    } else {
+        document.getElementById("buttons").style.display = "block";
+    }
+}
+
+function accept() {
+    document.body.innerHTML = `
+        <h1 style="color:#00ff88;">ACCESO CONCEDIDO ❤️</h1>
+        <p>Prepárate para el mejor 14 de febrero de tu vida.</p>
+        <p>Con amor, tu hacker favorito 💻</p>
+    `;
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
